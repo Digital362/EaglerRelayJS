@@ -1,7 +1,7 @@
 FROM node:20-alpine
 WORKDIR /app
 COPY . .
-RUN npm install && npx tsc
+RUN npm install && npm install -g tsx
 WORKDIR /relay
 EXPOSE 8080
-CMD ["node", "/app/dist/index.js", "--port", "8080"]
+CMD ["tsx", "/app/src/index.ts", "--port", "8080"]
